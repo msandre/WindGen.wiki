@@ -1,4 +1,4 @@
-Useful literature related to the 
+Useful literature related to 
 theory: 
 * J.Mann. “The spatial structure of neutral atmospheric surface-layer turbulence.” In: Journal of FluidMechanics 273 (1994), pp. 141–168. DOI: 10.1017/S0022112094001886.
 * J.Mann. “Wind field simulation.” In: Probabilistic Engineering Mechanics 13 (1998), pp. 269–282. DOI:10.1016/S0266-8920(97)00036-2.
