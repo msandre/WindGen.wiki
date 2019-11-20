@@ -75,8 +75,8 @@ spectra = kaimal
 }
 ```
 
-The generated `*.H5` file will store _2^11 * 2^8 * 2^7 + 7 ≈ 2^26_ doubles.
-
+The generated `*.H5` file will store _(2^11 * 2^8 * 2^7)*3 + 6 ≈ 2^26 * 3_ doubles (and a string), resulting in a file size of 1.6 GB, the keys in the generated file being:
+`['log_z0', 'lx', 'ly', 'lz', 'spectra', 'u', 'umean', 'v', 'w', 'z', 'z0']`
 
 Or a version with more resolution along _x_ and better size ratio:
 ```Shell
@@ -88,4 +88,4 @@ spectra = kaimal
 }
 ```
 
-The generated `*.H5` file will store _2^12 * 2^8 * 2^8 + 7 ≈ 2^28_ doubles, so 4 times more than the one generated with previous settings. Also aspect a file approximately 4 times larger.
+The generated `*.H5` file will store _(2^12 * 2^8 * 2^8) * 3 + 7 ≈ 2^28 * 3_ doubles, so 4 times more than the one generated with previous settings. Also expect a file approximately 4 times larger.
