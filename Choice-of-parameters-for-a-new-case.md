@@ -75,7 +75,7 @@ spectra = kaimal
 }
 ```
 
-The generated '*.H5' file will store _2^11 * 2^8 * 2^7 + 7 ≈ 2^26_ doubles.
+The generated `*.H5` file will store _2^11 * 2^8 * 2^7 + 7 ≈ 2^26_ doubles.
 
 
 Or a version with more resolution along _x_ and better size ratio:
@@ -88,4 +88,4 @@ spectra = kaimal
 }
 ```
 
-The generated '*.H5' file will store _2^12 * 2^8 * 2^8 + 7 ≈ 2^28_ doubles, so 4 times more than the one generated with previous settings. Also aspect a file approximately 4 times larger.
+The generated `*.H5` file will store _2^12 * 2^8 * 2^8 + 7 ≈ 2^28_ doubles, so 4 times more than the one generated with previous settings. Also aspect a file approximately 4 times larger.
