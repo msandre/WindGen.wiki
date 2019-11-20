@@ -6,9 +6,9 @@ The [demo setup file](https://github.com/msandre/WindGen/blob/master/hdf5_demo/h
    * _ly_: width of the box
    * _lz_: height of the box
 * and respective refinement settings (positive integer numbers; a rectangular structured grid will be generated)
-   * _rx_: grid refinement for _lx_, such that grid size _hx = lx/2^rx_
-   * _ry_: grid refinement for _ly_, such that grid size _hx = ly/2^ry_
-   * _rz_: grid refinement for _lz_, such that grid size _hx = lz/2^rz_
+   * _rx_: grid refinement for _lx_, such that grid size _dx = lx/(2^rx)_
+   * _ry_: grid refinement for _ly_, such that grid size _dx = ly/(2^ry)_
+   * _rz_: grid refinement for _lz_, such that grid size _dx = lz/(2^rz)_
 * _spectra_: a string input being one of
    * "kaimal"
    * "simiu"
@@ -32,10 +32,38 @@ The coordinate _x_ for the generator has a pseudo-space meaning and should be re
 
 To achieve the desired turbulence intensity and length, the wind generation has to be done iteratively such that a proper choice of _height_ and _roughness_ can be established. This will result in multiple HDF5 generated files. Bear in mind, that this generated wind from the generator will probably modify as the flow develops in the (empty) channel, most probably due to the mesh, time step and scheme used for the CFD simulation. So further iterations of generation and (empty) channel runs might be needed to establish the optimal parameters such that target wind conditions can be achieved where needed in the CFD domain. The _umean_, _log roughness_ and _height_ values will be used for the generation of the mean wind profile, here assuming a log-law. A [sample python process](https://github.com/msandre/WindGen/blob/master/solvers/kratos/kratos_inlet_process.py) for the usage with the CFD module of [Kratos Multiphysics](https://github.com/KratosMultiphysics/Kratos) is available to show how this is created and mapped.
 
-In the `kratos_inlet_process.py` the inside the `ImposeWindInletProcess` class the `CreateLogMeanProfile` function is responsible to initialize the mean velocity over the height as a log-law distribution. For users who want a pow-law distribution, this script need to be adapted by defining a `CreatePowMeanProfile` inside the class and a class `PowMeanProfile` similar to the class `LogMeanProfile`. 
+In the `kratos_inlet_process.py` the inside the `ImposeWindInletProcess` class the `CreateLogMeanProfile` function is responsible to initialize the mean velocity over the height as a log-law distribution. For users who want a pow-law distribution, this script need to be adapted by defining a `CreatePowMeanProfile` inside the class and a class `PowMeanProfile` similar to the class `LogMeanProfile`. The `bulk_wind_speed` is responsible for sweeping through the generated wind along axis _x_ and mapping data for each time step of the CFD simulation accordingly.
 
-# Choice of input parameters
+# Recommended choice of input parameters
 The recommended choice of input parameters is presented using a generated and simulated case. 
+
+Assuming the:
+* Reference coordinate system:
+   * _x_: length (streamwise)
+   * _y_: width (spanwise)
+   * _z_: along height (height)
+* CFD domain size and respective settings (noted with capital letters)
+   * lengths _Lx =1800.0, Ly = 860.0, Lz = 580.0_
+   * (smallest) mesh sizing on the inlet _Dy, Dz ≈ 4.0_
+   * total time _T = 600.0_
+   * time step _DT = 0.02_
+   * (resulting) total number of time steps _NT = T/DT = 30000_
+   * the mean reference velocity _V = 40.0_
+
+The recommended input parameters for the wind generator could be:
+* the box sizes width and height compared to the inlet size of the CFD domain
+   * _ly ≥ Ly_ taking _ly = 900.0_
+   * _lz ≥ Lz_ taking _lz = 600.0_
+   * _lx ≥ V * T_ taking _lx = 24000.0_
+* the grid sizing related to width and height such that
+   * _ry_ such that _dy = ly/(2^ry) ≈ Dy_ taking _ry = 8_ resulting _dy = 3.5_
+   * _rz_ such that _dz = lz/(2^rz) ≈ Dz_ taking _rz = 7_ resulting _dy = 4.7_
+   * _rx_ such that
+      * _2^rx ≤ NT_ so _rx ≤ 14.9_ because more pseudo-time steps in the generated wind will be filtered out by the time steps in the CFD
+      * _dx ≈ (dy, dz) ≈ 4.0_ resulting _rx ≈ (12-13)_ leading to _dx ≈ (5.9-2.9)_ so that the elements in the rectangular grid of the generated wind have a very good (comparable) aspect ratio
+      * _dx < (4dy, 4dz) ≈ 16.0_ resulting _rx ≈ (11-12)_ leading to _dx ≈ (11.7-5.9)_ so that the elements in the rectangular grid of the generated wind have an ok aspect ratio; the factor _n=4_ as a pre-multiplier is up to the user depending on how strict this criteria is aimed to be
+      * _dx ≤(1/1 or 1/2) * V/f_, where V = 40.0 is the mean reference velocity (defined above) and _f = 2.0_ is a characteristic cutoff frequency (above which probably frequency content is not so relevant), where _V/f = 10.0_ will have the meaning of a minimum relevant characteristic length scale to be captured, here resulting _dx = (10.0-20.0)_ leading to _rx ≈ (11-10)_ ; the multiplying factor _1/n_ (here using either _1/1_ or _1/2_) is a choice up to the user depending on how strict this criteria is aimed to be
+      * for this case taking _rx = (11-12)_ leading to _dx = (11.7-5.9)_
 
 For this case a sample input `*.wfs` file is would be the following following:
 ```Shell
@@ -47,7 +75,10 @@ spectra = kaimal
 }
 ```
 
-Or a version with more resolution along x and better size ratio:
+The generated '*.H5' file will store _2^11 * 2^8 * 2^7 + 7 ≈ 2^26_ doubles.
+
+
+Or a version with more resolution along _x_ and better size ratio:
 ```Shell
 { 
 Box { lx = 24000 ly = 900 lz = 900 rx = 12 ry = 8 rz = 8 }
@@ -56,3 +87,5 @@ log roughness = 0.75
 spectra = kaimal 
 }
 ```
+
+The generated '*.H5' file will store _2^12 * 2^8 * 2^8 + 7 ≈ 2^28_ doubles, so 4 times more than the one generated with previous settings. Also aspect a file approximately 4 times larger.
