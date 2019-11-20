@@ -1,5 +1,5 @@
 # Project informaiton
-* [Home][https://github.com/msandre/WindGen/wiki]
+* [Home](https://github.com/msandre/WindGen/wiki)
 * Literature
 * [Copyright and license][licence]
 
