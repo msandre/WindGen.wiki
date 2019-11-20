@@ -78,8 +78,10 @@ spectra = kaimal
 The generated `*.H5` file will store _(2^11 * 2^8 * 2^7)*3 + 6 ≈ 2^26 * 3_ doubles (and a string), resulting in a file size of 1.6 GB, the keys in the generated file being:
 
 `['log_z0', 'lx', 'ly', 'lz', 'spectra', 'u', 'umean', 'v', 'w', 'z', 'z0']`
+The keys and values will be used in an inlet process (such as the [one for Kratos](https://github.com/msandre/WindGen/blob/master/solvers/kratos/kratos_inlet_process.py)) with the attributes `['lx', 'ly', 'lz', 'log_z0', 'z', 'umean']` being set in the constructor of the class `ImposeWindInletProcess` and the fluctuating values `['u', 'v', 'w']' being superposed on the mean profile in the function `Create3DMappers`.
 
-Or a version with more resolution along _x_ and better size ratio:
+
+A version with more resolution along _x_ and better size ratio:
 ```Shell
 { 
 Box { lx = 24000 ly = 900 lz = 900 rx = 12 ry = 8 rz = 8 }
