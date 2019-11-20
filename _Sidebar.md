@@ -1,7 +1,7 @@
-# Project informaiton
+# Project information
 * [Home](https://github.com/msandre/WindGen/wiki)
 * Literature
-* [Copyright and license][licence]
+* [Copyright and license](https://github.com/msandre/WindGen/blob/master/license.txt)
 
 # Getting started
 * Compiling
