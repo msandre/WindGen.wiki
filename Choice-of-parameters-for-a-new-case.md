@@ -41,7 +41,7 @@ Assuming the:
 * Reference coordinate system:
    * _x_: length (streamwise)
    * _y_: width (spanwise)
-   * _z_: along height (height)
+   * _z_: height
 * CFD domain size and respective settings (noted with capital letters)
    * lengths _Lx =1800.0, Ly = 860.0, Lz = 580.0_
    * (smallest) mesh sizing on the inlet _Dy, Dz ≈ 4.0_
@@ -54,7 +54,7 @@ The recommended input parameters for the wind generator could be:
 * the box sizes width and height compared to the inlet size of the CFD domain
    * _ly ≥ Ly_ taking _ly = 900.0_
    * _lz ≥ Lz_ taking _lz = 600.0_
-   * _lx ≥ V * T_ taking _lx = 24000.0_
+   * _lx ≥ V * T_ taking _lx = 24000.0_ (note that _lx_ is not the same or is not related to _Lx_ as it has a different meaning)
 * the grid sizing related to width and height such that
    * _ry_ such that _dy = ly/(2^ry) ≈ Dy_ taking _ry = 8_ resulting _dy = 3.5_
    * _rz_ such that _dz = lz/(2^rz) ≈ Dz_ taking _rz = 7_ resulting _dy = 4.7_
@@ -92,4 +92,4 @@ spectra = kaimal
 }
 ```
 
-The generated `*.H5` file will store _(2^12 * 2^8 * 2^8) * 3 + 7 ≈ 2^28 * 3_ doubles, so 4 times more than the one generated with previous settings. Also expect a file approximately 4 times larger.
+The generated `*.H5` file will store _(2^12 * 2^8 * 2^8) * 3 + 6 ≈ 2^28 * 3_ doubles, so 4 times more than the one generated with previous settings. Also expect a file approximately 4 times larger.
