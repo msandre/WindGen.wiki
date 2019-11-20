@@ -65,6 +65,8 @@ The recommended input parameters for the wind generator could be:
       * _dx ≤(1/1 or 1/2) * V/f_, where V = 40.0 is the mean reference velocity (defined above) and _f = 2.0_ is a characteristic cutoff frequency (above which probably frequency content is not so relevant), where _V/f = 10.0_ will have the meaning of a minimum relevant characteristic length scale to be captured, here resulting _dx = (10.0-20.0)_ leading to _rx ≈ (11-10)_ ; the multiplying factor _1/n_ (here using either _1/1_ or _1/2_) is a choice up to the user depending on how strict this criteria is aimed to be
       * for this case taking _rx = (11-12)_ leading to _dx = (11.7-5.9)_
 
+# Further notes on input parameters and the generated file
+
 For this case a sample input `*.wfs` file is would be the following following:
 ```Shell
 { 
