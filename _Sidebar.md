@@ -7,5 +7,5 @@
 * Compiling
     * OpenMP
     * MPI
-* Choice of parameters for a new case
+* [Choice of parameters for a new case](https://github.com/msandre/WindGen/wiki/Choice-of-parameters-for-a-new-case)
 * Cheking input in an empty channel 
