@@ -79,7 +79,7 @@ The generated `*.H5` file will store _(2^11 * 2^8 * 2^7)*3 + 6 ≈ 2^26 * 3_ dou
 
 `['log_z0', 'lx', 'ly', 'lz', 'spectra', 'u', 'umean', 'v', 'w', 'z', 'z0']`
 
-The keys and values will be used in an inlet process (such as the [one for Kratos](https://github.com/msandre/WindGen/blob/master/solvers/kratos/kratos_inlet_process.py)) with the attributes `['lx', 'ly', 'lz', 'log_z0', 'z', 'umean']` being set in the constructor of the class `ImposeWindInletProcess` and the fluctuating values `['u', 'v', 'w']` being superposed on the mean profile in the function `Create3DMappers`.
+The keys and values will be used in an inlet process (such as the [one for Kratos](https://github.com/msandre/WindGen/blob/master/solvers/kratos/kratos_inlet_process.py)) with the attributes `['lx', 'ly', 'lz', 'log_z0', 'z', 'umean']` being set in the constructor of the class `ImposeWindInletProcess` and the fluctuating values `['u', 'v', 'w']` being initialized in the function `Create3DMappers` thereafter being interpolated and superposed onto the mean profile in the function `AssignVelocity`.
 
 
 A version with more resolution along _x_ and better size ratio:
