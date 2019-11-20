@@ -35,7 +35,7 @@ To achieve the desired turbulence intensity and length, the wind generation has 
 In the `kratos_inlet_process.py` the inside the `ImposeWindInletProcess` class the `CreateLogMeanProfile` function is responsible to initialize the mean velocity over the height as a log-law distribution. For users who want a pow-law distribution, this script need to be adapted by defining a `CreatePowMeanProfile` inside the class and a class `PowMeanProfile` similar to the class `LogMeanProfile`. The `bulk_wind_speed` is responsible for sweeping through the generated wind along axis _x_ and mapping data for each time step of the CFD simulation accordingly.
 
 # Recommended choice of input parameters
-The recommended choice of input parameters is presented using a generated and simulated case. 
+The recommended choice of input parameters is presented using a generated and simulated case (SI units where applicable). 
 
 Assuming the:
 * Reference coordinate system:
