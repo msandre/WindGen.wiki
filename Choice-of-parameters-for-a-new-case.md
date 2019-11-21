@@ -13,13 +13,13 @@ The [demo setup file](https://github.com/msandre/WindGen/blob/master/hdf5_demo/h
    * "kaimal"
    * "simiu"
    * "isotropic"
-* parameters defining the wind flow of which
+* parameters defining the wind flow (usage during the generation best seen in [`wfs.c`](https://github.com/msandre/WindGen/blob/master/src/wfs.c)) of which some
    * are used for generation of the fluctuating velocity components
       * _height_: positive real number to specify the reference height and influence the turbulence length (is proportional/will correlate with turbulence length, so for higher turbulence length specify higher reference height) 
       * _roughness_: positive real number to specify a roughness and influence the turbulence intensity (so the variance of the fluctuating components, could be chosen but not need to be the same as log roughness)
-      * _conv_: positive integer number (has to be either 0 or 1) which serves as a switch to turn convolution on or off during generation 
-   * are additionally needed and stored (but not explicitly used in the generation) for creating a mean logarithmic profile to map the fluctuating components onto
-      * _umean_: a positive real number representing the mean reference velocity (at the reference height) used for generating the mean wind profile  
+      * _conv_: positive integer number (has to be either 0 or 1) which serves as a switch to turn convolution on (based upon the convolution of spectral tensor component) or off (using a sheared spectrum approach based upon sheared tensor) during generation 
+      * _umean_: a positive real number representing the mean reference velocity (at the reference height) used for initializing parameters for the fluctuating component as well as generating the mean wind profile
+   * is additionally needed and stored (but not explicitly used in the generation) for creating a mean logarithmic profile to map the fluctuating components onto
       * _log roughness_: a positive real number representing the ground roughness (could be chosen but not need be the same as _roughness_) 
 
 The wind generation process will result the fluctuating velocity components _vi'(t)_ (for _i= x, y, z_) in time for each point on the inlet.
