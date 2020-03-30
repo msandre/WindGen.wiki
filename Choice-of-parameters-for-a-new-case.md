@@ -1,3 +1,6 @@
+# Reminder
+For compiling refer to notes on [_Compiling_](https://github.com/msandre/WindGen/wiki/Compiling).
+
 # Explanation of input parameters
 
 The demo setup file [`hdf5_demo_3d.wfs`](https://github.com/msandre/WindGen/blob/master/hdf5_demo/hdf5_demo_3d.wfs) contains the following parameters:
