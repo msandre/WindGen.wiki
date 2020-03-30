@@ -40,4 +40,4 @@ LDFLAGS                += $(HDF5_ROOT)/hdf5/serial/libhdf5.a
 LDFLAGS                += -pthread -lsz -lz -ldl -lm
 ```
 
-For proper setup of a consiedered case refer to [_Choice of parameters for a new case_](https://github.com/msandre/WindGen/wiki/Choice-of-parameters-for-a-new-case).
+For a proper setup of a consiedered case refer to [_Choice of parameters for a new case_](https://github.com/msandre/WindGen/wiki/Choice-of-parameters-for-a-new-case).
