@@ -3,7 +3,7 @@ For compiling on Linux-based systems you will need the HDF5 libraries for develo
 * OpenMP: `sudo apt-get install libhdf5-dev`
 * MPI: `sudo apt-get install llibhdf5-openmpi-dev`
 
-Further dependencies will be prompted for during compilation, if needed. These seem to be the necessary ones in case of seriel (OpenMP) compilation on Ubuntu 18.04.4 LTS (accurate as of 30.03.2020). Check and adapt setup in [`config.mk`](https://github.com/msandre/WindGen/blob/master/config.mk).
+Further dependencies will be prompted for during compilation, if needed. These seem to be the necessary ones in case of a serial (OpenMP) compilation on Ubuntu 18.04 LTS (accurate as of 30.03.2020). Check and adapt setup in [`config.mk`](https://github.com/msandre/WindGen/blob/master/config.mk).
 
 # Steps
 1. Clone the WinGen to your local machine, go into the new library
