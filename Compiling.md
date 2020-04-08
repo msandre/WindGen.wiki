@@ -5,6 +5,12 @@ For compiling on Linux-based systems you will need the HDF5 libraries for develo
 
 Further dependencies will be prompted for during compilation, if needed. These seem to be the necessary ones in case of a serial (OpenMP) compilation on Ubuntu 18.04 LTS (accurate as of 30.03.2020). Check and adapt setup in [`config.mk`](https://github.com/msandre/WindGen/blob/master/config.mk).
 
+Currently these steps are known to work with the HDF5 versions:
+* 1.10.0-patch1 (OpenMP)
+* 1.10.5 (MPI)
+
+Check your current version in terminal with `h5cc -showconfig`.
+
 # Steps
 1. Clone the WinGen to your local machine, go into the new library
 2. Necassary make for `fftw`: `make fftw`
