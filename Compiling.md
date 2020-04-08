@@ -11,8 +11,17 @@ Further dependencies will be prompted for during compilation, if needed. These s
 3. Make for `src` and `test`: `make`
 4. Navigate into the `hdf5_demo` folder: `cd hdf5_demo`
 5. Make the demo: `make`
-6. Test our your compilation with one of the example setup files (`hdf5_demo_2d.wfs` or `hdf5_demo_3d.wfs`): ./hdf5_demo hdf5_demo_3d.wfs
+6. Test our your compilation with one of the example setup files (`hdf5_demo_2d.wfs` or `hdf5_demo_3d.wfs`): `./hdf5_demo hdf5_demo_3d.wfs`
 7. Once done, visualize the resulting file `windgen.h5` in an HDF5-viewer (such as [HDFCompass](https://support.hdfgroup.org/projects/compass/))
+
+Here once again all steps once you are in the local folder `WindGen`:
+```
+make fftw
+make
+cd hdf5_demo
+make
+./hdf5_demo hdf5_demo_3d.wfs
+```
 
 # Note
 You should adapt the `config.mk` file to fit your necessities and system requirements. This example setup was done using:
