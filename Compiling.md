@@ -32,7 +32,7 @@ make
 # Note
 You should adapt the `config.mk` file to fit your necessities and system requirements. 
 
-This example seriel setup (Ubuntu18.04 LTS & HDF%1.10.0-patch1)  was done using:
+This example seriel setup (Ubuntu18.04 LTS & HDF5 1.10.0-patch1)  was done using:
 ```
 WFS_ROOT              := /<path_to_windgen>/WindGen
 
@@ -57,4 +57,4 @@ LDFLAGS                += $(HDF5_ROOT)/hdf5/serial/libhdf5.a
 LDFLAGS                += -pthread -lsz -lz -ldl -lm
 ```
 
-For a proper setup of a consiedered case refer to the [_Choice of parameters for a new case_](https://github.com/msandre/WindGen/wiki/Choice-of-parameters-for-a-new-case).
+For a proper setup of a considered case refer to the [_Choice of parameters for a new case_](https://github.com/msandre/WindGen/wiki/Choice-of-parameters-for-a-new-case).
