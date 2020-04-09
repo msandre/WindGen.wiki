@@ -73,7 +73,7 @@ LDFLAGS               += -lwfs -lfftw3_mpi -lfftw3
 #                               HDF5
 # ----------------------------------------------------------------------
 HDF5_ROOT              := /<path_to_hdf5>/hdf5/1.10.2-intel-726msh6
-ZLIB_ROOT              := /<path_to_zlib>//zlib-1.2.11-install
+ZLIB_ROOT              := /<path_to_zlib>/zlib-1.2.11-install
 SZIP_ROOT              := /<path_to_szip>/szip/2.1
 CFLAGS                 += -DHAVE_HDF5 -I $(HDF5_ROOT)/include
 LDFLAGS                += $(HDF5_ROOT)/lib/libhdf5.a $(ZLIB_ROOT)/lib/libz.a $(SZIP_ROOT)/lib/libsz.a
