@@ -7,7 +7,6 @@ Further dependencies will be prompted for during compilation, if needed. These s
 
 Currently these steps are known to work with the HDF5 versions:
 * 1.10.0-patch1 (OpenMP)
-* 1.10.5 (MPI)
 * 1.10.2 (MPI)
 
 Check your current version in terminal with `h5cc -showconfig`.
