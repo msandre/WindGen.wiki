@@ -3,11 +3,12 @@ For compiling on Linux-based systems you will need the HDF5 libraries for develo
 * OpenMP: `sudo apt-get install libhdf5-dev`
 * MPI: `sudo apt-get install llibhdf5-openmpi-dev`
 
-Further dependencies will be prompted for during compilation, if needed. These seem to be the necessary ones in case of a serial (OpenMP) compilation on Ubuntu 18.04 LTS (accurate as of 30.03.2020). Check and adapt setup in [`config.mk`](https://github.com/msandre/WindGen/blob/master/config.mk).
+Further dependencies will be prompted for during compilation, if needed. These seem to be the necessary ones in case of a serial (OpenMP) compilation on Ubuntu 18.04 LTS (Linux 4.4.0-91 - accurate as of 30.03.2020). Check and adapt setup in [`config.mk`](https://github.com/msandre/WindGen/blob/master/config.mk).
 
 Currently these steps are known to work with the HDF5 versions:
 * 1.10.0-patch1 (OpenMP)
 * 1.10.5 (MPI)
+* 1.10.2 (MPI)
 
 Check your current version in terminal with `h5cc -showconfig`.
 
@@ -32,7 +33,7 @@ make
 # Note
 You should adapt the `config.mk` file to fit your necessities and system requirements. 
 
-This example seriel setup (Ubuntu18.04 LTS & HDF5 1.10.0-patch1)  was done using:
+This example serial setup (Ubuntu18.04 LTS - Linux 4.4.0-91 & HDF5 1.10.0-patch1) was done using:
 ```
 WFS_ROOT              := /<path_to_windgen>/WindGen
 
@@ -54,6 +55,30 @@ CFLAGS                 += -I/usr/include/hdf5/serial -DHAVE_HDF5
 LDFLAGS                += $(HDF5_ROOT)/hdf5/serial/libhdf5.a
 # ----------------------------------------------------------------------
 
+LDFLAGS                += -pthread -lsz -lz -ldl -lm
+```
+
+This example parallel setup (Linux 3.13.0-87-generic & HDF5 1.10.0-patch1) was done using:
+```
+WFS_ROOT              := /<path_to_windgen>/WindGen
+
+# ----------------------------------------------------------------------
+#                               MPI
+# ----------------------------------------------------------------------
+CC                    := mpicc
+FFTW_CONFIG_FLAGS     := --enable-mpi --prefix=$(WFS_ROOT)/fftw-3.3.3/
+CFLAGS                := -DHAVE_MPI -O0 -I $(WFS_ROOT)/src -I $(WFS_ROOT)/fftw-3.3.3/include
+LDFLAGS               := -L $(WFS_ROOT)/src -L $(WFS_ROOT)/fftw-3.3.3/lib
+LDFLAGS               += -lwfs -lfftw3_mpi -lfftw3
+# ----------------------------------------------------------------------
+#                               HDF5
+# ----------------------------------------------------------------------
+HDF5_ROOT              := /<path_to_hdf5>/hdf5/1.10.2-intel-726msh6
+ZLIB_ROOT              := /<path_to_zlib>//zlib-1.2.11-install
+SZIP_ROOT              := /<path_to_szip>/szip/2.1
+CFLAGS                 += -DHAVE_HDF5 -I $(HDF5_ROOT)/include
+LDFLAGS                += $(HDF5_ROOT)/lib/libhdf5.a $(ZLIB_ROOT)/lib/libz.a $(SZIP_ROOT)/lib/libsz.a
+# ----------------------------------------------------------------------
 LDFLAGS                += -pthread -lsz -lz -ldl -lm
 ```
 
