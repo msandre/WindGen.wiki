@@ -34,7 +34,7 @@ You should adapt the `config.mk` file to fit your necessities and system require
 
 This example seriel setup (Ubuntu18.04 LTS & HDF%1.10.0-patch1)  was done using:
 ```
-WFS_ROOT              := /home/<username>/Repositories/WindGen
+WFS_ROOT              := /<path_to_windgen>/WindGen
 
 # ----------------------------------------------------------------------
 #                               NO MPI
