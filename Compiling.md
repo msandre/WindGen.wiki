@@ -58,7 +58,7 @@ LDFLAGS                += $(HDF5_ROOT)/hdf5/serial/libhdf5.a
 LDFLAGS                += -pthread -lsz -lz -ldl -lm
 ```
 
-This example parallel setup (Linux 3.13.0-87-generic & HDF5 1.10.2) was done using:
+This example parallel setup (Linux 3.13.0-87 & HDF5 1.10.2) was done using:
 ```
 WFS_ROOT              := /<path_to_windgen>/WindGen
 
