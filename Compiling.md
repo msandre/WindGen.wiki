@@ -8,6 +8,10 @@ Further dependencies will be prompted for during compilation, if needed. These s
 Currently these steps are known to work with the HDF5 versions:
 * 1.10.0-patch1 (OpenMP)
 * 1.10.2 (MPI)
+* 1.12.0 (MPI)
+
+If you are running HDF5 with version greater than 1.10.2, (ex: 1.12.0) you need to add following flags.
+* `CFLAGS += -DH5_USE_110_API -ldl`
 
 Check your current version in terminal with `h5cc -showconfig`.
 
