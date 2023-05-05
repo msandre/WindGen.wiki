@@ -5,12 +5,13 @@ For compiling on Linux-based systems you will need the HDF5 libraries for develo
 
 Further dependencies will be prompted for during compilation, if needed. These seem to be the necessary ones in case of a serial (OpenMP) compilation on Ubuntu 18.04 LTS (Linux 4.4.0-91 - accurate as of 30.03.2020). Check and adapt setup in [`config.mk`](https://github.com/msandre/WindGen/blob/master/config.mk).
 
-Currently these steps are known to work with the HDF5 versions:
+Currently these are known to work with the HDF5 versions:
 * 1.10.0-patch1 (OpenMP)
+* 1.10.7 (OpenMP)
 * 1.10.2 (MPI)
 * 1.12.0 (MPI)
 
-If you are running HDF5 with version greater than 1.10.2, (ex: 1.12.0) you need to add following flags.
+If you are running HDF5 with version greater than 1.10.2, (ex: 1.12.0) you might need to add following flags.
 * `CFLAGS += -DH5_USE_110_API -ldl`
 
 Check your current version in terminal with `h5cc -showconfig`.
@@ -30,23 +31,33 @@ make fftw
 make
 cd hdf5_demo
 make
+```
+
+And to generate a case
+```
+cd hdf5_demo
+
+# for a 3d predefined setup
 ./hdf5_demo hdf5_demo_3d.wfs
+
+# for a 2d predefined setup
+./hdf5_demo hdf5_demo_2d.wfs
 ```
 
 # Note
 You should adapt the `config.mk` file to fit your necessities and system requirements. 
 
-This example serial setup (Ubuntu18.04 LTS - Linux 4.4.0-91 & HDF5 1.10.0-patch1) was done using:
+This example serial setup (Ubuntu 22.04.2 LTS - Linux 5.19.0-41-generic & GCC 11.3.0 & HDF5 1.10.7) was done using:
 ```
 WFS_ROOT              := /<path_to_windgen>/WindGen
 
 # ----------------------------------------------------------------------
 #                               NO MPI
 # ----------------------------------------------------------------------
-CC                    := gcc
-FFTW_CONFIG_FLAGS     := --prefix=$(WFS_ROOT)/fftw-3.3.3/
-CFLAGS                := -O0 -I $(WFS_ROOT)/src -I $(WFS_ROOT)/fftw-3.3.3/include
-LDFLAGS               := -L $(WFS_ROOT)/src -L $(WFS_ROOT)/fftw-3.3.3/lib
+CC                    := gcc-11
+FFTW_CONFIG_FLAGS     := --prefix=$(WFS_ROOT)/fftw-3.3.10/
+CFLAGS                := -O2 -ffast-math -freciprocal-math -I $(WFS_ROOT)/src -I $(WFS_ROOT)/fftw-3.3.10/include
+LDFLAGS               := -L $(WFS_ROOT)/src -L $(WFS_ROOT)/fftw-3.3.10/lib
 LDFLAGS               += -lwfs -lfftw3
 # ----------------------------------------------------------------------
 #                               HDF5
